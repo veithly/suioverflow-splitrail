@@ -185,7 +185,7 @@ export default function SplitRailApp() {
         <div className="rounded-2xl border border-violet-400/15 bg-violet-400/[.04] p-6 text-sm text-violet-100/80">
           <p className="text-xs uppercase tracking-[0.3em] text-cyan-300">Coverage</p>
           <p className="mt-3">
-            For Sui Overflow we ship the on-chain flow against Sui Testnet using the trial wallet.
+            We ship the on-chain flow against Sui Testnet using the trial wallet.
             The demo digest splits a small amount of SUI and proves the PTB lifecycle; the
             production path scales the splitCoins+transfer fan-out to up to 50 recipients in one
             digest. Reviewers can connect their own wallet via Mysten dApp Kit and run the same

@@ -3,7 +3,7 @@ import { Providers } from "./providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://suioverflow-splitrail.veithly.workers.dev"),
+  metadataBase: new URL("https://splitrail.veithly.workers.dev"),
   title: "SplitRail — One PTB, fifty payees, one receipt",
   description:
     "Sui-native payroll & split-bill rail. Upload a CSV, sign one PTB, settle 50 wallets in one digest. On-chain receipts, no batch loops.",

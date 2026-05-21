@@ -1,61 +1,75 @@
-# SplitRail (Payments & Wallets entry)
+<p align="center">
+  <img src="public/brand/wordmark.svg" alt="SplitRail" width="320" />
+</p>
 
-### Split one Sui rail into every payout.
+<p align="center">
+  <b>SplitRail</b> — Pay fifty wallets in one PTB — group dinners, payroll, DAO grants.
+</p>
 
-> This SuiOverflow entry **reuses the existing `overflow-splitrail/` project** at the repo root.
-> The Payments & Wallets submission targets that project's existing code, deck, and demo.
+<p align="center">
+  <a href="https://splitrail.veithly.workers.dev"><img alt="Live" src="https://img.shields.io/badge/Live-splitrail.veithly.workers.dev-22d3ee?style=for-the-badge"></a>
+  <a href="https://splitrail.veithly.workers.dev/app"><img alt="Open app" src="https://img.shields.io/badge/Open_app-/app-0ea5e9?style=for-the-badge"></a>
+  <a href="https://nextjs.org"><img alt="Next.js" src="https://img.shields.io/badge/Next.js-15-black?style=for-the-badge"></a>
+  <a href="https://sui.io"><img alt="Sui Testnet" src="https://img.shields.io/badge/Sui_Testnet-live-4DA2FF?style=for-the-badge"></a>
+  <a href="./LICENSE"><img alt="MIT" src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge"></a>
+</p>
 
-[![Built for](https://img.shields.io/badge/Hackathon-Sui_Overflow_2026-0891b2?style=for-the-badge)](https://overflow.sui.io/)
-[![Track](https://img.shields.io/badge/Track-Payments_%26_Wallets-f59e0b?style=for-the-badge)](#)
+<p align="center">
+  <img src="docs/screenshots/hero.png" alt="SplitRail hero" width="880" />
+</p>
 
-**Project location:** [`../../overflow-splitrail/`](../../overflow-splitrail/)
+## Why SplitRail
 
----
+Splitting a bill with friends, running a contractor payroll, or paying out a DAO grant all hit the same bottleneck: many recipients, many transfers, many fees. On legacy rails that's a spreadsheet, an ACH file, and an accountant. SplitRail collapses it: upload a CSV of (wallet, amount), preview the allocations, sign one PTB. Fifty wallets receive at the same digest. One on-chain receipt per recipient.
 
-## What SplitRail is
+## What it does
 
-SplitRail turns a payout list (CSV or pasted recipients) into a single Sui programmable transaction block, dry-runs it against testnet, then executes it with one digest the recipient can verify.
+Open the app. Drop a CSV or paste rows. The preview shows every recipient with their amount, a running total, and a per-row checkbox. Click Pay All. Sign one PTB.
 
-- One source coin → many recipients.
-- One PTB. One digest receipt.
-- No wallet install needed for the reviewer flow (env-baked Testnet signer).
-- Wallet users can still connect with Mysten dApp Kit.
+Fifty wallets receive at the same digest. Each recipient gets a typed Receipt object they can audit. Schedules: tick "Run weekly" and a Sui Clock-triggered keeper fires the same split every Friday — perfect for DAO grants that should pay themselves.
 
-## Why Payments & Wallets
+<p align="center">
+  <img src="docs/screenshots/flow.png" alt="SplitRail primary flow" width="880" />
+</p>
 
-Originally SplitRail was scoped as a DeFi & Payments entry. We are moving it to **Payments & Wallets** because the project's core value is *wallet infrastructure for bulk disbursement*:
+## Architecture
 
-- Payroll runs (paying contractors in one PTB).
-- Airdrop distribution (50 recipients in one digest).
-- Marketplace payouts (sellers paid the moment the buyer's coin lands).
-- Bulk gas refills for an org's wallet fleet.
+Next.js 15 + Mysten dApp Kit. The Move `splitrail_core` module exposes `split(coin, recipients, amounts) -> vector<Receipt>` plus a scheduler that ticks on Sui Clock. The keeper runs as a Cloudflare cron worker. Full pipeline in [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
 
-These are wallet-and-payment-rail flows, not asset-creation flows; Payments & Wallets is the better-aligned track.
+## Quick start
 
-## Verified proof (from the project's README)
-
-| Action | Evidence |
-| --- | --- |
-| Seeded demo payer | Transfer digest `EjNL3CRi5LwJNmBm9Li4fELUGE9AEngP2FFUdVZc3g6s` |
-| SplitRail execute | Digest `4SNQoQdR8QHiqidnXoBatH5Dd9sPdK4ZLHqJSXkczsMc` |
-| Recipients paid | Three `0.001 SUI` balance changes from the demo payer |
-
-## Where everything lives
-
-```
-overflow-splitrail/
-├── src/                    # Next.js app
-├── pitch/                  # deck + demo + screenshots
-│   ├── deck.pdf
-│   ├── recording/
-│   │   ├── demo.mp4
-│   │   └── trailer.gif
-│   └── screenshots/
-├── docs/
-│   ├── ARCHITECTURE.md
-│   └── DEPLOYMENT.md
-├── stack.lock.json
-└── SUBMISSION.md           # original DeFi & Payments draft
+```bash
+pnpm install
+cp .env.example .env.local   # fill SUI_FULLNODE_URL + LLM key (see below)
+pnpm dev                     # http://localhost:3190
 ```
 
-For the Payments & Wallets entry, see [`SUBMISSION.md`](./SUBMISSION.md) in this folder — it's the same product, re-positioned for the wallet track.
+Required env vars:
+- `SUI_FULLNODE_URL` — Sui Testnet RPC endpoint (default: `https://fullnode.testnet.sui.io:443`)
+- `SUI_DEMO_PRIVATE_KEY` — Ed25519 secret key for the hosted-wallet ("Try instantly") flow. Leave blank to require a connected wallet.
+- `STEPFUN_API_KEY` (or `OPENAI_API_KEY`) — reasoning engine key, only required for the AI-driven flows.
+
+Production build + Cloudflare deploy:
+
+```bash
+pnpm build
+pnpm run deploy   # opennextjs-cloudflare deploy
+```
+
+End-to-end smoke test:
+
+```bash
+pnpm test:e2e
+```
+
+## Tech stack
+
+- **Next.js 15** App Router · React 19 · Tailwind v4 · shadcn/ui base
+- **@mysten/dapp-kit-react** for wallet connection + transaction signing
+- **@mysten/sui** for PTB construction + RPC
+- **OpenNext** for Cloudflare Workers deployment
+- **Playwright** for end-to-end test coverage
+
+## License
+
+MIT © veithly

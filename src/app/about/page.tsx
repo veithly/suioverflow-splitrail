@@ -62,7 +62,7 @@ await client.signAndExecuteTransaction({ signer, transaction: tx });`}
 
       <footer className="border-t border-violet-400/10">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6 text-xs text-violet-200/60">
-          <span>Built for Sui Overflow 2026 · Payments &amp; Wallets track</span>
+          <span>Sui Testnet · open source</span>
           <Link href="/app" className="text-violet-100 hover:text-white">
             Try the demo →
           </Link>
