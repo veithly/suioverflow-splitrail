@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" fill="none">
+  <defs>
+    <linearGradient id="sr-w-grad" x1="0" y1="0" x2="40" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <circle cx="14" cy="24" r="5" fill="url(#sr-w-grad)"/>
+  <line x1="14" y1="24" x2="34" y2="10" stroke="url(#sr-w-grad)" stroke-width="2" stroke-linecap="round"/>
+  <line x1="14" y1="24" x2="34" y2="24" stroke="url(#sr-w-grad)" stroke-width="2" stroke-linecap="round"/>
+  <line x1="14" y1="24" x2="34" y2="38" stroke="url(#sr-w-grad)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="35" cy="10" r="3" fill="url(#sr-w-grad)"/>
+  <circle cx="35" cy="24" r="3" fill="url(#sr-w-grad)"/>
+  <circle cx="35" cy="38" r="3" fill="url(#sr-w-grad)"/>
+  <text x="50" y="32" font-family="-apple-system, system-ui, sans-serif" font-weight="800" font-size="24" letter-spacing="-0.4" fill="currentColor">SplitRail</text>
+</svg>

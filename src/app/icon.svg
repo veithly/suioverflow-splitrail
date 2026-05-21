@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="fi-sr" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0c0a1f"/>
+  <circle cx="22" cy="32" r="6" fill="url(#fi-sr)"/>
+  <line x1="22" y1="32" x2="46" y2="14" stroke="url(#fi-sr)" stroke-width="3" stroke-linecap="round"/>
+  <line x1="22" y1="32" x2="46" y2="32" stroke="url(#fi-sr)" stroke-width="3" stroke-linecap="round"/>
+  <line x1="22" y1="32" x2="46" y2="50" stroke="url(#fi-sr)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="48" cy="14" r="4" fill="url(#fi-sr)"/>
+  <circle cx="48" cy="32" r="4" fill="url(#fi-sr)"/>
+  <circle cx="48" cy="50" r="4" fill="url(#fi-sr)"/>
+</svg>
