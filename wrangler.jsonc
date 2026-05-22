@@ -19,6 +19,8 @@
     "SUI_FULLNODE_URL": "https://fullnode.testnet.sui.io:443",
     "NEXT_PUBLIC_SUI_FULLNODE_URL": "https://fullnode.testnet.sui.io:443",
     "NEXT_PUBLIC_APP_URL": "https://splitrail.veithly.workers.dev",
+    "NEXT_PUBLIC_MOVE_PACKAGE_ID": "0x9da4fa4421ca6bd8d484ea13961e64dba6411ca1c90a9f3cf064393f3c36cce9",
+    "MOVE_PACKAGE_ID": "0x9da4fa4421ca6bd8d484ea13961e64dba6411ca1c90a9f3cf064393f3c36cce9",
     "STEPFUN_API_BASE": "https://api.stepfun.com/v1",
     "STEPFUN_LLM_MODEL": "step-3.6",
     "OPENAI_LLM_MODEL": "gpt-4o-mini",

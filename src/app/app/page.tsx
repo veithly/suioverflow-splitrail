@@ -97,7 +97,7 @@ export default function SplitRailApp() {
           <h1 className="mt-3 text-3xl font-bold tracking-tight">Three real splits</h1>
           <p className="mt-3 max-w-prose text-sm text-violet-100/80">
             A real user uploads a CSV. For the demo we ship three presets covering the canonical
-            use cases — payroll, group dinner, and DAO grants — each backed by a real PTB.
+            use cases — payroll, group dinner, and DAO grants — each backed by a real Move call.
           </p>
 
           <div className="mt-6 space-y-3">
@@ -135,7 +135,7 @@ export default function SplitRailApp() {
           <div className="mt-4 grid gap-2 rounded-xl border border-violet-400/15 bg-black/30 p-4 text-xs text-violet-100/80">
             <Row k="Total" v={`${preset.totalSui.toLocaleString()} SUI`} />
             <Row k="Recipients" v={String(preset.recipients)} />
-            <Row k="PTB outputs" v={`${preset.recipients} splitCoins + transfers`} />
+            <Row k="Move receipt" v={`${preset.recipients} recipients recorded`} />
             <Row k="Receipt" v="On-chain Receipt object per payee" />
           </div>
 
@@ -158,7 +158,7 @@ export default function SplitRailApp() {
               <div className="flex items-center justify-between text-emerald-200">
                 <span className="text-[11px] uppercase tracking-[0.25em]">Split settled</span>
                 <span className="rounded-full border border-emerald-300/40 bg-emerald-300/10 px-2 py-0.5 text-[10px] text-emerald-100">
-                  {result.mode === "real" ? `Real PTB · ${result.signer}` : "Dry-run"}
+                  {result.mode === "real" ? `Real Move call · ${result.signer}` : "Dry-run"}
                 </span>
               </div>
               {result.digest ? (
@@ -187,7 +187,7 @@ export default function SplitRailApp() {
           <p className="mt-3">
             We ship the on-chain flow against Sui Testnet using the trial wallet.
             The demo digest splits a small amount of SUI and proves the PTB lifecycle; the
-            production path scales the splitCoins+transfer fan-out to up to 50 recipients in one
+            production path records receipts for up to 50 recipients in one
             digest. Reviewers can connect their own wallet via Mysten dApp Kit and run the same
             flow against their address.
           </p>
